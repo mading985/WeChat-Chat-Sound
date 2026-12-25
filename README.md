@@ -8,8 +8,6 @@
 
 作者：**酷安 @一个马丁** · [GitHub 仓库](https://github.com/mading985/WeChat-Chat-Sound) · [更新日志](CHANGELOG.md)
 
-<!-- TODO: 在这里放一张 App 首页截图，例如 <img src="assets/screenshot-home.png" width="320" alt="App 首页"> -->
-
 ## 下载
 
 - **[下载最新版](https://github.com/mading985/WeChat-Chat-Sound/releases/latest)**（推荐）
