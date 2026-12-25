@@ -2,48 +2,30 @@
 
 <img src="assets/icon.png" width="112" align="right" alt="微信聊天提示音图标">
 
-作者：**酷安 @一个马丁**
+在安卓微信的聊天界面里，补回 iOS 那一声：收到消息播放 `ReceivedMessage`，发出消息播放 `SentMessage`。
 
-GitHub：https://github.com/mading985/WeChat-Chat-Sound
+这是一个运行在微信进程里的 LSPosed 模块，不改微信 APK，不破坏微信签名。
 
-这是我自己写的一个 LSPosed 模块。它只做一件事：我在微信聊天界面里收到消息时，播放 iOS 的 `ReceivedMessage`；我自己发出消息时，播放 iOS 的 `SentMessage`。
+作者：**酷安 @一个马丁** · [GitHub 仓库](https://github.com/mading985/WeChat-Chat-Sound) · [更新日志](CHANGELOG.md)
 
-## 我为什么做这个
-
-我平时一直在用 iOS 的聊天提示音，换到安卓微信之后总觉得聊天里少了一点反馈：对方发来消息、我自己发出去消息，都没有那一声。
-
-后台通知音能换，但聊天界面里这一声换不了。系统提示音又只能按通知渠道响，没法判断“我现在是不是就在这个聊天里”。
-
-所以我没有去改微信 APK，而是写了一个运行在微信进程里的 LSPosed 模块：Hook 当前聊天和消息入库，在正确的时机自己播放提示音。这样不用重打包微信，也不会破坏微信签名。
-
-## 我能用它做什么
-
-- 我在微信聊天界面收到消息时，它会播放 `ReceivedMessage`
-- 我自己发出消息时，它会播放 `SentMessage`
-- 我只在微信聊天界面且微信在前台时听到它，切到后台就交回给微信自己的通知音
-- 它走**媒体音量**，我把通知音量调到 0 也不会被静音
-- 我会过滤聊天里的系统消息、撤回消息等，不会每次数据库写入都响
-- 15 秒之前的旧消息不会补响
-- 500ms 内重复的同一个消息不会连续播放
-- 我会在 App 首页点卡片试听收到/发出两个音效
+<!-- TODO: 在这里放一张 App 首页截图，例如 <img src="assets/screenshot-home.png" width="320" alt="App 首页"> -->
 
 ## 下载
 
-- GitHub Release v1.5：https://github.com/mading985/WeChat-Chat-Sound/releases/tag/v1.5
-- 仓库内 APK：[WeChatChatSound-iOS-LSPosed-v1.5.apk](release/WeChatChatSound-iOS-LSPosed-v1.5.apk)
+- **[下载最新版](https://github.com/mading985/WeChat-Chat-Sound/releases/latest)**（推荐）
+- 历史版本：[Releases](https://github.com/mading985/WeChat-Chat-Sound/releases)
 
-历史版本可以在 [Releases](https://github.com/mading985/WeChat-Chat-Sound/releases) 里找到。
+## 兼容性
+
+| 项目 | 要求 |
+| --- | --- |
+| Android | 10+（minSdk 29） |
+| 框架 | LSPosed，需支持 libxposed API 101 |
+| 微信 | `com.tencent.mm`，Hook 点按 **8.0.80** 核对 |
+
+微信更新后如果 Hook 点改名或换签名，模块需要跟着适配，日志会直接打印 `not found` 方便定位。其他微信版本未经核对，不保证可用。
 
 ## 安装
-
-环境要求：
-
-- Android 10+（minSdk 29）
-- 已安装并使用 LSPosed（需要支持 libxposed API 101）
-- 微信 `com.tencent.mm`
-- 我的 Hook 点是按微信 **8.0.80** 核对的
-
-步骤：
 
 1. 安装 APK
 2. 在 LSPosed 中启用「微信聊天提示音（iOS）」
@@ -51,9 +33,40 @@ GitHub：https://github.com/mading985/WeChat-Chat-Sound
 4. 强制停止微信后重新打开
 5. 进入聊天，把**媒体音量**调大后收发消息测试
 
-> （安装后请在 LSPosed 启用模块并勾选微信，强停微信后重新打开。）
+> 注意：提示音走的是**媒体音量**，不是通知音量。通知音量调到 0 不影响它，但媒体音量为 0 时听不到。
 
-如果没声音，先看 LSPosed 日志里 tag `Hos4WxChat` 的输出，应该能看到：
+## 功能
+
+- 你在微信聊天界面收到消息时，播放 `ReceivedMessage`
+- 你自己发出消息时，播放 `SentMessage`
+- 只在微信聊天界面且微信在前台时播放；切到后台就交回给微信自己的通知音
+- 走**媒体音量**，通知音量为 0 也不会被静音
+- 过滤聊天里的系统消息、撤回消息等，不会每次数据库写入都响
+- 15 秒之前的旧消息不会补响
+- 500ms 内重复的同一个消息不会连续播放
+- 在 App 首页点卡片可以试听收到 / 发出两个音效
+
+## 隐私
+
+模块只在本地判断「现在该不该响这一声」：
+
+- 不联网，不上传任何消息内容
+- 读取消息表字段只为判断会话、方向和时间；`content` 仅在本地用于去重 hash，不保存、不外传
+
+## 我为什么做这个
+
+我平时一直在用 iOS 的聊天提示音，换到安卓微信之后总觉得聊天里少了一点反馈：对方发来消息、我自己发出去消息，都没有那一声。
+
+后台通知音能换，但聊天界面里这一声换不了。系统提示音又只能按通知渠道响，没法判断「我现在是不是就在这个聊天里」。
+
+所以我没有去改微信 APK，而是写了一个运行在微信进程里的 LSPosed 模块：Hook 当前聊天和消息入库，在正确的时机自己播放提示音。这样不用重打包微信，也不会破坏微信签名。
+
+## 没有声音？先这样排查
+
+1. 先把**媒体音量**调大
+2. 确认 LSPosed 中模块已启用、作用域勾选了微信
+3. 强制停止微信再打开
+4. 看 LSPosed 日志里 tag `Hos4WxChat` 的输出，正常应该能看到：
 
 ```text
 module loaded in com.tencent.mm
@@ -66,7 +79,24 @@ play sound for ... type=... isSend=... ctx=footer
 sound played sent=... file=... bytes=...
 ```
 
-如果一条 `Hos4WxChat` 日志都没有，说明模块没有被 LSPosed 注入，先检查框架、模块启用状态和作用域。
+- 如果一条 `Hos4WxChat` 日志都没有，说明模块没有被 LSPosed 注入，先检查框架、模块启用状态和作用域。
+- 如果日志里是 `sound played` 但没声音，检查手机是否全局静音 / 勿扰，或媒体音量被系统压到 0。
+
+反馈问题时，请附上：微信版本、Android 版本、LSPosed 版本，以及 `Hos4WxChat` 相关日志（发之前请先脱敏，不要带上聊天内容）。
+
+## 常见问题
+
+### 后台通知会响吗
+
+不会。模块只在微信聊天界面前台可见时播放；后台通知还是微信自己的通知音。
+
+### 群聊能用吗
+
+可以。群聊的 `talker` 是群 ID，和 `ChatFooter.setUserName` 收到的当前会话 ID 一致。
+
+### 为什么旧消息不补响
+
+因为加了 15 秒的新鲜度判断，避免重新打开微信或同步历史消息时把旧消息全响一遍。
 
 ## 实现原理
 
@@ -150,15 +180,13 @@ AudioAttributes.CONTENT_TYPE_MUSIC
 
 我用一个 identity set 记录已经挂过的 ClassLoader，避免重复 Hook。Context 优先从 `ChatFooter` 的 View 获取，失败时再尝试 `Application.attach` 和 `ActivityThread.currentApplication()`。
 
-### 6. 兼容性
+### 6. 兼容性核对
 
 我按微信 **8.0.80** 的 dex 核对过：
 
 - `ChatFooter.setUserName(String)` 仍然存在
 - `SQLiteDatabase.insertWithOnConflict` 仍然存在
 - `message` 表的 `talker`、`type`、`isSend`、`createTime` 仍然是这些字段
-
-微信更新后如果这两个 Hook 点改名或换签名，模块就需要跟着适配。日志会直接打印 `not found`，方便定位。
 
 ## 界面
 
@@ -185,13 +213,7 @@ export ANDROID_HOME=/path/to/Android/Sdk
 tools/build.sh
 ```
 
-默认输出：
-
-```text
-release/WeChatChatSound-iOS-LSPosed-v1.5.apk
-```
-
-自定义签名：
+自定义签名（注意：直接写在命令行里的密码会留在 shell 历史中，建议改用本地配置文件或环境注入，并确保不要提交到仓库）：
 
 ```bash
 KEYSTORE=/path/to/your.keystore \
@@ -226,35 +248,17 @@ tools/build.sh                一键编译、打包、签名
 release/                      预编译 APK
 ```
 
-## 常见问题
-
-### 没有声音
-
-1. 先把**媒体音量**调大
-2. 确认 LSPosed 中模块已启用、作用域勾选了微信
-3. 强制停止微信再打开
-4. 看 LSPosed 日志 tag `Hos4WxChat`，确认有没有 `hooked` 和 `play sound`
-5. 如果日志里是 `sound played` 但没声音，检查手机是否全局静音/勿扰，或媒体音量被系统压到 0
-
-### 后台通知会响吗
-
-不会。模块只在微信聊天界面前台可见时播放；后台通知还是微信自己的通知音。
-
-### 群聊能用吗
-
-可以。群聊的 `talker` 是群 ID，和 `ChatFooter.setUserName` 收到的当前会话 ID 一致。
-
-### 为什么旧消息不补响
-
-因为我加了 15 秒的新鲜度判断，避免重新打开微信或同步历史消息时把旧消息全响一遍。
-
 ## 致谢
 
 - [libxposed API](https://github.com/libxposed/api)（Apache-2.0）
 - [WeKit / wcx](https://github.com/Johnny520/wcx)：Hook 点和数据库监听思路参考
 - [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)：界面玻璃质感参考
 
-本项目与腾讯、微信、LSPosed 官方无关。提示音素材来自 iOS，版权归 Apple Inc. 所有，仅用于学习交流，请勿用于商业用途。
+## 许可证
+
+代码采用 [MIT License](LICENSE)。
+
+本项目与腾讯、微信、LSPosed 官方无关。提示音素材来自 iOS，版权归 Apple Inc. 所有，仅用于学习交流，请勿用于商业用途；MIT 许可证不覆盖提示音素材。
 
 ## 赞赏支持
 
@@ -262,6 +266,6 @@ release/                      预编译 APK
 
 | 支付宝 | 微信 |
 | --- | --- |
-| <img src="assets/alipay_reward.jpg" width="360" alt="支付宝赞赏码"> | <img src="assets/wechat_reward.png" width="360" alt="微信赞赏码"> |
+| <img src="assets/alipay_reward.jpg" width="240" alt="支付宝赞赏码"> | <img src="assets/wechat_reward.png" width="240" alt="微信赞赏码"> |
 
 酷安：**@一个马丁**
