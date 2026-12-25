@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${OUT:-$ROOT/release/WeChatChatSound-iOS-LSPosed-v1.3.apk}"
+OUT="${OUT:-$ROOT/release/WeChatChatSound-iOS-LSPosed-v1.4.apk}"
 BUILD="$ROOT/build"
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
@@ -52,7 +52,7 @@ echo "[2/5] d8"
 
 echo "[3/5] manifest"
 "$AAPT" package -f -M "$ROOT/app/src/main/AndroidManifest.xml" \
-  -I "$AAPT_JAR" -F "$BUILD/manifest.apk"
+  -S "$ROOT/app/src/main/res" -I "$AAPT_JAR" -F "$BUILD/manifest.apk"
 
 echo "[4/5] package"
 python3 - "$ROOT" "$BUILD" <<'PY'
