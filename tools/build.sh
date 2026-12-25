@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${OUT:-$ROOT/release/WeChatChatSound-iOS-LSPosed-v1.4.apk}"
+OUT="${OUT:-$ROOT/release/WeChatChatSound-iOS-LSPosed-v1.5.apk}"
 BUILD="$ROOT/build"
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"

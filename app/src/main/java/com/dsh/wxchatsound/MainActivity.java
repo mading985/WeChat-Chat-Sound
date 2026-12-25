@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -131,7 +132,23 @@ public class MainActivity extends Activity {
         footer.addView(support);
         content.addView(footer, Ui.matchWrap(this, 24));
 
-        TextView version = Ui.text(this, "v1.4 · 点击卡片可试听", 10, Color.argb(130, 169, 188, 218), false);
+        TextView github = Ui.text(this, "★  GitHub 点个 Star", 12, Ui.TEXT, true);
+        github.setGravity(Gravity.CENTER);
+        github.setBackground(Ui.pill(this, Color.argb(30, 255, 255, 255),
+                Color.argb(76, 255, 255, 255)));
+        github.setPadding(Ui.dp(this, 14), Ui.dp(this, 9), Ui.dp(this, 14), Ui.dp(this, 9));
+        github.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://github.com/mading985/WeChat-Chat-Sound")));
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        content.addView(github, Ui.matchWrap(this, 12));
+
+        TextView version = Ui.text(this, "v1.5 · 点击卡片可试听", 10, Color.argb(130, 169, 188, 218), false);
         content.addView(version, Ui.matchWrap(this, 14));
 
         scroll.addView(content);

@@ -29,8 +29,8 @@ GitHub：https://github.com/mading985/WeChat-Chat-Sound
 
 ## 下载
 
-- GitHub Release v1.4：https://github.com/mading985/WeChat-Chat-Sound/releases/tag/v1.4
-- 仓库内 APK：[WeChatChatSound-iOS-LSPosed-v1.4.apk](release/WeChatChatSound-iOS-LSPosed-v1.4.apk)
+- GitHub Release v1.5：https://github.com/mading985/WeChat-Chat-Sound/releases/tag/v1.5
+- 仓库内 APK：[WeChatChatSound-iOS-LSPosed-v1.5.apk](release/WeChatChatSound-iOS-LSPosed-v1.5.apk)
 
 历史版本可以在 [Releases](https://github.com/mading985/WeChat-Chat-Sound/releases) 里找到。
 
@@ -188,7 +188,7 @@ tools/build.sh
 默认输出：
 
 ```text
-release/WeChatChatSound-iOS-LSPosed-v1.4.apk
+release/WeChatChatSound-iOS-LSPosed-v1.5.apk
 ```
 
 自定义签名：

@@ -1,7 +1,7 @@
 id=hos4_wxchatsound
 name=微信聊天提示音（iOS）
-version=v1.4
-versionCode=5
+version=v1.5
+versionCode=6
 author=酷安@一个马丁
 description=微信聊天界面收到/发出消息时播放 iOS 的 ReceivedMessage / SentMessage 提示音，使用媒体音量（LSPosed / libxposed API 101）
 minApiVersion=101
