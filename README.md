@@ -4,6 +4,8 @@ LSPosed / libxposed API 101 模块：在微信聊天界面里，收到消息播�
 
 作者：**酷安 @一个马丁**
 
+GitHub 仓库：https://github.com/mading985/WeChat-Chat-Sound
+
 - 只在微信聊天界面且微信在前台时播放
 - 声音走**媒体音量**，不依赖通知音量
 - 后台通知仍然使用微信自己的通知音
@@ -11,7 +13,8 @@ LSPosed / libxposed API 101 模块：在微信聊天界面里，收到消息播�
 
 ## 下载安装
 
-下载：[微信聊天提示音-iOS-LSPosed-v1.3.apk](release/微信聊天提示音-iOS-LSPosed-v1.3.apk)
+- GitHub Release：https://github.com/mading985/WeChat-Chat-Sound/releases/tag/v1.3
+- 仓库内 APK：[微信聊天提示音-iOS-LSPosed-v1.3.apk](release/微信聊天提示音-iOS-LSPosed-v1.3.apk)
 
 环境要求：
 
