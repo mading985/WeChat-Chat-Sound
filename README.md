@@ -14,7 +14,7 @@ GitHub 仓库：https://github.com/mading985/WeChat-Chat-Sound
 ## 下载安装
 
 - GitHub Release：https://github.com/mading985/WeChat-Chat-Sound/releases/tag/v1.3
-- 仓库内 APK：[微信聊天提示音-iOS-LSPosed-v1.3.apk](release/微信聊天提示音-iOS-LSPosed-v1.3.apk)
+- 仓库内 APK：[WeChatChatSound-iOS-LSPosed-v1.3.apk](release/WeChatChatSound-iOS-LSPosed-v1.3.apk)
 
 环境要求：
 
@@ -64,7 +64,7 @@ tools/build.sh
 脚本会生成：
 
 ```text
-release/微信聊天提示音-iOS-LSPosed-v1.3.apk
+release/WeChatChatSound-iOS-LSPosed-v1.3.apk
 ```
 
 签名：
