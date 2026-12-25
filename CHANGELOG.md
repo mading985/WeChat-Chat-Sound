@@ -1,0 +1,24 @@
+# 更新日志
+
+## v1.3
+
+- 模块作者署名改为「酷安 @一个马丁」
+- App 内加入作者署名、支付宝赞赏码、微信赞赏码
+- 打包 v1.3 预编译 APK
+
+## v1.2
+
+- 提示音改用媒体音量（`USAGE_MEDIA` + `CONTENT_TYPE_MUSIC`），避免通知音量为 0 时完全无声
+- 从 `ChatFooter` 的 View 直接获取 Context，修复 `Application.attach` / 隐藏 API 取不到 Context 时静默返回的问题
+- 同时支持 `onPackageLoaded` 与 `onPackageReady` 的 classLoader
+- 增加详细的 LSPosed 日志：当前聊天、跳过原因、播放成功/失败
+- `createTime` 兼容毫秒时间戳
+
+## v1.1
+
+- 新增发出消息提示音 `SentMessage`
+- App 内加入「收到消息 / 发出消息」两个试听按钮
+
+## v1.0
+
+- 初始版本：微信聊天界面收到消息时播放 iOS `ReceivedMessage`
