@@ -29,16 +29,16 @@
 2. 在 LSPosed 中启用「微信聊天提示音（iOS）」
 3. 作用域勾选 **微信（com.tencent.mm）**
 4. 强制停止微信后重新打开
-5. 进入聊天，把**媒体音量**调大后收发消息测试
+5. 进入聊天，把**消息通知音量**调大后收发消息测试
 
-> 注意：提示音走的是**媒体音量**，不是通知音量。通知音量调到 0 不影响它，但媒体音量为 0 时听不到。
+> 注意：提示音走的是**消息通知音量**，不是媒体音量。把通知音量调大即可；媒体音量不影响它。
 
 ## 功能
 
 - 你在微信聊天界面收到消息时，播放 `ReceivedMessage`
 - 你自己发出消息时，播放 `SentMessage`
 - 只在微信聊天界面且微信在前台时播放；切到后台就交回给微信自己的通知音
-- 走**媒体音量**，通知音量为 0 也不会被静音
+- 走**消息通知音量**，媒体音量不影响它
 - 过滤聊天里的系统消息、撤回消息等，不会每次数据库写入都响
 - 15 秒之前的旧消息不会补响
 - 500ms 内重复的同一个消息不会连续播放
@@ -61,7 +61,7 @@
 
 ## 没有声音？先这样排查
 
-1. 先把**媒体音量**调大
+1. 先把**消息通知音量**调大
 2. 确认 LSPosed 中模块已启用、作用域勾选了微信
 3. 强制停止微信再打开
 4. 看 LSPosed 日志里 tag `Hos4WxChat` 的输出，正常应该能看到：
@@ -78,7 +78,7 @@ sound played sent=... file=... bytes=...
 ```
 
 - 如果一条 `Hos4WxChat` 日志都没有，说明模块没有被 LSPosed 注入，先检查框架、模块启用状态和作用域。
-- 如果日志里是 `sound played` 但没声音，检查手机是否全局静音 / 勿扰，或媒体音量被系统压到 0。
+- 如果日志里是 `sound played` 但没声音，检查手机是否全局静音 / 勿扰，或通知音量被系统压到 0。
 
 反馈问题时，请附上：微信版本、Android 版本、LSPosed 版本，以及 `Hos4WxChat` 相关日志（发之前请先脱敏，不要带上聊天内容）。
 
@@ -161,13 +161,13 @@ insertWithOnConflict(String table, String nullColumnHack,
 播放使用：
 
 ```java
-AudioAttributes.USAGE_MEDIA
-AudioAttributes.CONTENT_TYPE_MUSIC
+AudioAttributes.USAGE_NOTIFICATION
+AudioAttributes.CONTENT_TYPE_SONIFICATION
 ```
 
 并通过 `MediaPlayer` 在独立 `HandlerThread` 上准备和播放。播放成功或失败都会通过回调写进 LSPosed 日志。
 
-我特意没有用 `USAGE_NOTIFICATION`。很多 HyperOS / MIUI 用户的通知音量是 0 或很低，这时候 `MediaPlayer.start()` 不会报错，但实际完全听不到。改用媒体音量之后，只要媒体音量不是 0 就能听到，通知音量为 0 也没关系。
+我特意使用 `USAGE_NOTIFICATION` + `CONTENT_TYPE_SONIFICATION`，让提示音跟随系统的消息通知音量，和微信的普通通知音保持同一档音量控制。
 
 ### 5. 生命周期和 Context
 

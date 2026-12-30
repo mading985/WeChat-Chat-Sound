@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.7
+
+- 提示音音量通道改为消息通知音量（`USAGE_NOTIFICATION` + `CONTENT_TYPE_SONIFICATION`）
+
 ## v1.6
 
 - 修复 Android 11+ 安装失败（`resources.arsc` 改为未压缩并 4 字节对齐）

@@ -50,8 +50,8 @@ public final class SoundPlayer {
                         File f = ensure(ctx, sent);
                         mp = new MediaPlayer();
                         mp.setAudioAttributes(new AudioAttributes.Builder()
-                                .setUsage(AudioAttributes.USAGE_MEDIA)
-                                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                                 .build());
                         mp.setVolume(1.0f, 1.0f);
                         mp.setDataSource(f.getAbsolutePath());

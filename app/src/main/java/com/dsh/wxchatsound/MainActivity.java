@@ -78,7 +78,7 @@ public class MainActivity extends Activity {
         TextView hero = Ui.text(this, "让聊天，也有 iOS 的声音", 21, Ui.TEXT, true);
         content.addView(hero, Ui.matchWrap(this, 28));
         TextView desc = Ui.text(this,
-                "在微信聊天界面收到或发出消息时，播放 iOS 的提示音。声音跟随媒体音量，通知音量为 0 也不影响。",
+                "在微信聊天界面收到或发出消息时，播放 iOS 的提示音。声音跟随消息通知音量。",
                 13, Ui.MUTED, false);
         desc.setLineSpacing(0, 1.35f);
         content.addView(desc, Ui.matchWrap(this, 9));
@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
         tip.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
         TextView tipTitle = Ui.text(this, "小提示", 12, Ui.ACCENT, true);
         TextView tipText = Ui.text(this,
-                "声音走媒体音量。把媒体音量调大即可；通知音量为 0 不会影响播放。",
+                "声音走消息通知音量。把通知音量调大即可；媒体音量不影响播放。",
                 12, Ui.MUTED, false);
         tipText.setLineSpacing(0, 1.3f);
         tip.addView(tipTitle);
