@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${OUT:-$ROOT/release/WeChatChatSound-iOS-LSPosed-v1.5.apk}"
+OUT="${OUT:-$ROOT/release/WeChatChatSound-iOS-LSPosed-v1.6.apk}"
 BUILD="$ROOT/build"
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
@@ -62,7 +62,13 @@ out = os.path.join(build, "unsigned.apk")
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     with zipfile.ZipFile(os.path.join(build, "manifest.apk")) as m:
         for name in m.namelist():
-            z.writestr(name, m.read(name))
+            info = m.getinfo(name)
+            zi = zipfile.ZipInfo(name, date_time=info.date_time)
+            # Android 11+ (targetSdk 30+) requires resources.arsc stored uncompressed
+            # and 4-byte aligned. zipalign handles the alignment after packaging.
+            zi.compress_type = zipfile.ZIP_STORED if name == "resources.arsc" else zipfile.ZIP_DEFLATED
+            zi.external_attr = info.external_attr
+            z.writestr(zi, m.read(name))
     z.write(os.path.join(build, "dex", "classes.dex"), "classes.dex")
     for rel in (
         "META-INF/xposed/module.prop",
